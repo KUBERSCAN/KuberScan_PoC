@@ -1,17 +1,23 @@
 {
   "lock": false,
   "tasks": {
-    "start": "deno run --env-file=.env -A main.ts",
-    "dev": "deno run --env-file=.env -A --watch=static/,routes/,islands/,fresh.gen.ts,main.ts dev.ts",
-    "preview": "deno run --env-file=.env -A main.ts",
-    "build": "deno run -A main.ts build"
+    "check": "deno fmt --check . && deno lint . && deno check",
+    "dev": "vite",
+    "build": "vite build",
+    "start": "deno run -A main.ts",
+    "update": "deno run -A -r jsr:@fresh/update ."
   },
   "lint": {
     "rules": {
-      "tags": ["fresh", "recommended"]
+      "tags": [
+        "fresh",
+        "recommended"
+      ]
     }
   },
-  "exclude": ["**/_fresh/*"],
+  "exclude": [
+    "**/_fresh/*"
+  ],
   "imports": {
     "$fresh/": "https://deno.land/x/fresh@1.7.3/",
     "preact": "https://esm.sh/preact@10.22.0",
