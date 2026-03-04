@@ -1,0 +1,26 @@
+{
+  "lock": false,
+  "tasks": {
+    "start": "deno run --env-file=.env -A main.ts",
+    "dev": "deno run --env-file=.env -A --watch=static/,routes/,islands/,fresh.gen.ts,main.ts dev.ts",
+    "preview": "deno run --env-file=.env -A main.ts",
+    "build": "deno run -A main.ts build"
+  },
+  "lint": {
+    "rules": {
+      "tags": ["fresh", "recommended"]
+    }
+  },
+  "exclude": ["**/_fresh/*"],
+  "imports": {
+    "$fresh/": "https://deno.land/x/fresh@1.7.3/",
+    "preact": "https://esm.sh/preact@10.22.0",
+    "preact/": "https://esm.sh/preact@10.22.0/",
+    "@preact/signals": "https://esm.sh/*@preact/signals@1.3.0",
+    "@preact/signals-core": "https://esm.sh/*@preact/signals-core@1.7.0"
+  },
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact"
+  }
+}
